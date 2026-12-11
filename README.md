@@ -7,6 +7,7 @@ SafeSwitch is a non-custodial dead-man's switch for the things you want to leave
 
 ## Contents
 
+- [The story](#the-story)
 - [Features](#features)
 - [How it works](#how-it-works)
 - [Architecture](#architecture)
@@ -19,6 +20,14 @@ SafeSwitch is a non-custodial dead-man's switch for the things you want to leave
 - [Built with](#built-with)
 - [Contributing](#contributing)
 - [License](#license)
+
+## The story
+
+Almost nobody around us has a will sitting in a lawyer's office. Most of what we leave behind lives in our heads, on our phones, or in accounts only we can unlock. When someone dies unexpectedly—or is suddenly unable to speak for themselves—the people they provided for are left guessing: what exists, who was meant to have what, and how to access it while bills keep coming.
+
+SafeSwitch was built around a simpler idea: preparing for that day should feel like sealing a few envelopes in a drawer, not hiring an estate attorney. You put aside what matters—funds, tokenized documents, a letter, a voice note, or a short video—assign each envelope to a specific person, and go on living your life. Your family doesn't need to sign up, remember passwords, or touch crypto until the day they actually need it.
+
+Putting the switch on Base Sepolia means the rule itself is neutral. No company, custodian, or administrator decides when it is time—only whether you checked in. If you stop answering after the grace period, the contract hands over what you left behind, exactly as you divided it.
 
 ## Features
 
