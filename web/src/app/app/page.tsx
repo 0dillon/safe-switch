@@ -21,10 +21,10 @@ type VaultSummary = {
 };
 
 const STATE_BADGE = [
-  { label: "ACTIVE", cls: "bg-emerald-100 text-emerald-800" },
-  { label: "GRACE PERIOD", cls: "bg-amber-100 text-amber-800 animate-pulse" },
-  { label: "UNLOCKED", cls: "bg-rose-100 text-rose-800" },
-  { label: "CANCELLED", cls: "bg-slate-200 text-slate-600" },
+  { label: "● Active", cls: "bg-emerald-100 text-emerald-800" },
+  { label: "● Grace period", cls: "bg-amber-100 text-amber-800 animate-pulse" },
+  { label: "● Unlocked", cls: "bg-rose-100 text-rose-800" },
+  { label: "● Cancelled", cls: "bg-neutral-200 text-neutral-600" },
 ];
 
 const QUICK_DEEDS = [
@@ -60,7 +60,6 @@ export default function WebAppPage() {
     setSeenEmails(Number(localStorage.getItem("outboxSeen") ?? 0));
   }, []);
 
-  // Poll live email outbox
   useEffect(() => {
     const loadEmails = () =>
       fetch("/api/notify", { cache: "no-store" })
@@ -139,18 +138,17 @@ export default function WebAppPage() {
     setTab("vault-detail");
   }
 
-  // Gate: if not logged in, prompt redirect to /login
   if (!account) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-4 text-center">
-        <div className="w-full max-w-sm space-y-4 rounded-xl border border-slate-200 bg-white p-8 shadow-sm">
-          <h1 className="font-sans text-xl font-bold text-slate-900">Sign in required</h1>
-          <p className="text-sm text-slate-500">Connect your wallet on the login page to access your SafeSwitch dashboard.</p>
-          <button
-            onClick={() => router.push("/login")}
-            className="w-full rounded-lg bg-hero px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
-          >
-            Go to Login →
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[#f3f3f5] bg-[radial-gradient(#d1d1d7_1px,transparent_1px)] bg-[size:19px_19px] px-4 text-center">
+        <div className="w-full max-w-sm space-y-4 border border-neutral-200 bg-white p-8 shadow-md">
+          <div className="text-xs font-medium tracking-widest text-neutral-400 uppercase">SafeSwitch</div>
+          <h1 className="text-3xl leading-none">Sign in required</h1>
+          <p className="text-sm text-neutral-600">
+            Connect your wallet on the sign-in page to view your account and manage your vaults.
+          </p>
+          <button onClick={() => router.push("/login")} className="btn-primary w-full py-2.5">
+            Go to sign in →
           </button>
         </div>
       </div>
@@ -167,17 +165,13 @@ export default function WebAppPage() {
 
   const renderVaultCards = () =>
     vaults.length === 0 ? (
-      <div className="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center">
-        <div className="text-lg font-bold text-slate-800">No vaults set up yet</div>
-        <p className="mx-auto mt-1 max-w-md text-sm text-slate-500">
-          Create a vault to lock emergency ETH, tokenized deeds, and personal final messages for your family.
+      <div className="border border-neutral-200 bg-white p-10 text-center">
+        <h3 className="font-serif text-3xl font-light tracking-[-0.04em] text-ink">No vaults set up yet</h3>
+        <p className="mx-auto mt-2 max-w-md text-sm text-neutral-600">
+          Create your first family vault to lock emergency ETH, tokenized deeds, and personal final messages.
         </p>
-        <button
-          className="mt-5 rounded-lg bg-hero px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
-          disabled={!addresses}
-          onClick={() => handleTabChange("new")}
-        >
-          + Create Your First Vault
+        <button className="btn-primary mt-5" disabled={!addresses} onClick={() => handleTabChange("new")}>
+          + Create your first vault
         </button>
       </div>
     ) : (
@@ -189,41 +183,47 @@ export default function WebAppPage() {
           const canCancel = !vault.cancelled && !vault.distributionStarted;
 
           return (
-            <article key={String(id)} className="flex flex-col justify-between space-y-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <article key={String(id)} className="flex flex-col justify-between space-y-4 border border-neutral-200 bg-white p-5 shadow-sm">
               <div className="space-y-3">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <h3 className="font-sans text-lg font-bold text-slate-900">{vault.name}</h3>
-                    <div className="text-xs text-slate-500">
-                      Vault #{String(id)} · <span className="font-semibold text-emerald-700">{formatEther(vault.balance)} ETH</span>
+                    <div className="text-[11px] font-medium tracking-widest text-neutral-400 uppercase">
+                      Vault #{String(id)}
+                    </div>
+                    <h3 className="mt-0.5 font-serif text-2xl leading-tight font-light tracking-[-0.03em] text-ink">
+                      {vault.name}
+                    </h3>
+                    <div className="mt-1 text-xs text-neutral-600">
+                      Locked balance: <span className="font-medium text-emerald-700">{formatEther(vault.balance)} ETH</span>
                     </div>
                   </div>
-                  <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold tracking-wide ${badge.cls}`}>
-                    {badge.label}
-                  </span>
+                  <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${badge.cls}`}>{badge.label}</span>
                 </div>
 
-                <div className="rounded-lg bg-slate-50 p-3 text-xs">
-                  <div className="mb-1.5 font-semibold uppercase tracking-wide text-slate-500">
+                {/* Recipient details inside the vault card */}
+                <div className="border border-neutral-200 bg-neutral-50 p-3 text-xs">
+                  <div className="mb-2 text-[10px] font-medium tracking-widest text-neutral-400 uppercase">
                     Beneficiaries ({envelopes.length})
                   </div>
                   {envelopes.length === 0 ? (
-                    <div className="text-slate-400">No recipients added yet — open vault to seal envelopes.</div>
+                    <div className="text-neutral-500">No recipients sealed yet. Open vault to add loved ones.</div>
                   ) : (
-                    <ul className="space-y-1.5">
+                    <ul className="space-y-2">
                       {envelopes.map((e, idx) => (
                         <li
                           key={idx}
-                          className="flex flex-wrap items-center justify-between gap-1 border-b border-slate-200/70 pb-1 last:border-0 last:pb-0"
+                          className="flex flex-wrap items-start justify-between gap-2 border-b border-neutral-200 pb-2 last:border-0 last:pb-0"
                         >
-                          <div>
-                            <span className="font-semibold text-slate-800">✉️ {e.label}</span>
+                          <div className="min-w-0">
+                            <div className="font-medium text-ink">✉️ {e.label}</div>
                             {contacts.envelopes[String(idx)] && (
-                              <span className="ml-1.5 text-slate-500">({contacts.envelopes[String(idx)]})</span>
+                              <div className="text-neutral-600">{contacts.envelopes[String(idx)]}</div>
                             )}
-                            <div className="font-mono text-[11px] text-slate-400">{short(e.beneficiary)}</div>
+                            <div className="font-mono text-[11px] text-neutral-400">{short(e.beneficiary)}</div>
                           </div>
-                          <span className="font-semibold text-emerald-700">{e.shareBps / 100}%</span>
+                          <span className="bg-violet-100 px-2 py-0.5 text-[11px] font-medium text-violet-700">
+                            {e.shareBps / 100}%
+                          </span>
                         </li>
                       ))}
                     </ul>
@@ -231,16 +231,13 @@ export default function WebAppPage() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
-                <button
-                  className="flex-1 rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-800"
-                  onClick={() => openVault(id)}
-                >
-                  Open &amp; Update →
+              <div className="flex flex-wrap items-center gap-2 border-t border-neutral-100 pt-3">
+                <button className="btn-primary flex-1 text-xs" onClick={() => openVault(id)}>
+                  Open &amp; update →
                 </button>
                 {editable && addresses && (
                   <button
-                    className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                    className="btn-ghost text-xs"
                     disabled={!!busy}
                     onClick={() =>
                       quickAction(`ci-${id}`, () =>
@@ -253,15 +250,15 @@ export default function WebAppPage() {
                       )
                     }
                   >
-                    {busy === `ci-${id}` ? "…" : "💚 Check In"}
+                    {busy === `ci-${id}` ? "…" : "💚 Check in"}
                   </button>
                 )}
                 {canCancel && addresses && (
                   <button
-                    className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100"
+                    className="btn-danger text-xs"
                     disabled={!!busy}
                     onClick={() =>
-                      confirm(`Delete / cancel "${vault.name}" and return all ETH & deeds to your wallet?`) &&
+                      confirm(`Delete / cancel "${vault.name}" and return all ETH and deeds to your wallet?`) &&
                       quickAction(`del-${id}`, () =>
                         sendTx(account, {
                           address: addresses.safeSwitch,
@@ -296,23 +293,27 @@ export default function WebAppPage() {
         <NeedsSetup />
         {error && <Notice>{error}</Notice>}
 
-        {/* TAB 1: OVERVIEW / CENTRAL ACCOUNT BOARD */}
+        {/* OVERVIEW / CENTRAL ACCOUNT BOARD */}
         {tab === "overview" && (
           <div className="space-y-6">
-            <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-              <div className="flex flex-wrap items-start justify-between gap-4">
+            {/* Cobalt/Navy Account Header Card — matches SafeSwitch brand directly */}
+            <section className="relative overflow-hidden border border-neutral-200 bg-navy bg-[radial-gradient(rgba(255,255,255,.12)_1px,transparent_1px)] bg-[size:32px_32px] p-6 text-white sm:p-8">
+              <div className="pointer-events-none absolute -top-28 -right-20 size-72 rounded-full border border-white/20" />
+              <div className="relative z-10 flex flex-wrap items-start justify-between gap-4">
                 <div>
-                  <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                    Account Details · {chain.name}
+                  <div className="text-[11px] font-medium tracking-widest text-white/65 uppercase">
+                    Personal Account · {chain.name}
                   </div>
-                  <h2 className="mt-1 font-sans text-2xl font-bold text-slate-900">
-                    {displayName ? `Welcome, ${displayName}` : "Your Legacy Account"}
+                  <h2 className="mt-1 text-4xl leading-none sm:text-5xl">
+                    {displayName ? `Welcome back, ${displayName}` : "Your legacy dashboard"}
                   </h2>
-                  {savedEmail && <div className="mt-0.5 text-xs text-slate-500">Alert Email: {savedEmail}</div>}
-                  <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
-                    <span className="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-slate-700">{account}</span>
+                  {savedEmail && <div className="mt-2 text-xs text-white/75">Check-in alerts: {savedEmail}</div>}
+                  <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
+                    <span className="border border-white/25 bg-white/10 px-2.5 py-1 font-mono text-white">
+                      {account}
+                    </span>
                     <button
-                      className="rounded-md border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
+                      className="btn-outline-white px-2.5 py-1 text-xs"
                       onClick={() =>
                         navigator.clipboard.writeText(account).then(() => {
                           setCopiedAddr(true);
@@ -320,62 +321,64 @@ export default function WebAppPage() {
                         })
                       }
                     >
-                      {copiedAddr ? "Copied ✓" : "Copy"}
+                      {copiedAddr ? "Copied ✓" : "Copy address"}
                     </button>
                     {addresses && explorerAddress(addresses.safeSwitch) && (
                       <a
                         href={explorerAddress(addresses.safeSwitch)!}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-hero underline"
+                        className="text-white/80 underline underline-offset-4 hover:text-white"
                       >
-                        Verified Contract ↗
+                        Verified contract ↗
                       </a>
                     )}
                   </div>
                 </div>
-                <button
-                  className="rounded-lg bg-hero px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
-                  disabled={!addresses}
-                  onClick={() => handleTabChange("new")}
-                >
-                  + Create New Vault
+                <button className="btn-white" disabled={!addresses} onClick={() => handleTabChange("new")}>
+                  + Create new vault
                 </button>
-              </div>
-
-              <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
-                  <div className="text-xs font-medium text-slate-500">Wallet Balance</div>
-                  <div className="mt-1 text-2xl font-bold text-slate-900">
-                    {balance !== null ? `${Number(formatEther(balance)).toFixed(4)} ETH` : "…"}
-                  </div>
-                </div>
-                <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
-                  <div className="text-xs font-medium text-slate-500">Total Locked in Vaults</div>
-                  <div className="mt-1 text-2xl font-bold text-emerald-700">
-                    {Number(formatEther(totalLocked)).toFixed(4)} ETH
-                  </div>
-                </div>
-                <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
-                  <div className="text-xs font-medium text-slate-500">Active Vaults</div>
-                  <div className="mt-1 text-2xl font-bold text-slate-900">
-                    {activeCount} <span className="text-xs font-normal text-slate-500">/ {vaults.length} total</span>
-                  </div>
-                </div>
-                <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
-                  <div className="text-xs font-medium text-slate-500">Protected People &amp; Deeds</div>
-                  <div className="mt-1 text-2xl font-bold text-slate-900">
-                    {totalRecipients}{" "}
-                    <span className="text-xs font-normal text-slate-500">beneficiaries · {deeds.length} deeds</span>
-                  </div>
-                </div>
               </div>
             </section>
 
-            <section className="space-y-3">
-              <div className="flex items-center justify-between">
-                <h3 className="font-sans text-lg font-bold text-slate-900">Your Vaults</h3>
-                <button className="text-xs font-medium text-slate-500 hover:text-slate-900" onClick={() => void loadBoard()} disabled={loading}>
+            {/* Key Account Stats */}
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="border border-neutral-200 bg-white p-5">
+                <div className="text-[10px] font-medium tracking-widest text-neutral-400 uppercase">Wallet Balance</div>
+                <div className="mt-2 font-serif text-3xl font-light text-ink">
+                  {balance !== null ? `${Number(formatEther(balance)).toFixed(4)} ETH` : "…"}
+                </div>
+              </div>
+              <div className="border border-neutral-200 bg-white p-5">
+                <div className="text-[10px] font-medium tracking-widest text-neutral-400 uppercase">Locked in Vaults</div>
+                <div className="mt-2 font-serif text-3xl font-light text-emerald-700">
+                  {Number(formatEther(totalLocked)).toFixed(4)} ETH
+                </div>
+              </div>
+              <div className="border border-neutral-200 bg-white p-5">
+                <div className="text-[10px] font-medium tracking-widest text-neutral-400 uppercase">Active Vaults</div>
+                <div className="mt-2 font-serif text-3xl font-light text-ink">
+                  {activeCount} <span className="font-sans text-xs text-neutral-500">/ {vaults.length} total</span>
+                </div>
+              </div>
+              <div className="border border-neutral-200 bg-white p-5">
+                <div className="text-[10px] font-medium tracking-widest text-neutral-400 uppercase">Protected People</div>
+                <div className="mt-2 font-serif text-3xl font-light text-ink">
+                  {totalRecipients} <span className="font-sans text-xs text-neutral-500">· {deeds.length} deeds</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Vaults Section */}
+            <section className="space-y-4">
+              <div className="flex items-end justify-between">
+                <div>
+                  <h2 className="text-3xl leading-none">Your vaults</h2>
+                  <p className="mt-1 text-xs text-neutral-600">
+                    Review who each vault is for, check in, update envelopes, or delete.
+                  </p>
+                </div>
+                <button className="btn-ghost bg-white text-xs" onClick={() => void loadBoard()} disabled={loading}>
                   {loading ? "Refreshing…" : "↻ Refresh"}
                 </button>
               </div>
@@ -384,12 +387,17 @@ export default function WebAppPage() {
           </div>
         )}
 
-        {/* TAB 2: MY VAULTS */}
+        {/* MY VAULTS */}
         {tab === "vaults" && (
           <div className="space-y-4">
-            <div className="flex items-center justify-between">
-              <p className="text-sm text-slate-500">All vaults owned by {short(account)}. Open any vault to inspect beneficiaries, update timers, or seal envelopes.</p>
-              <button className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50" onClick={() => void loadBoard()}>
+            <div className="flex flex-wrap items-end justify-between gap-2">
+              <div>
+                <h2 className="text-4xl leading-none">My vaults</h2>
+                <p className="mt-1 text-sm text-neutral-600">
+                  Inspect, update, check in, or cancel any vault linked to {short(account)}.
+                </p>
+              </div>
+              <button className="btn-ghost bg-white text-xs" onClick={() => void loadBoard()}>
                 ↻ Refresh
               </button>
             </div>
@@ -397,7 +405,7 @@ export default function WebAppPage() {
           </div>
         )}
 
-        {/* TAB 3: VAULT DETAIL */}
+        {/* VAULT DETAIL */}
         {tab === "vault-detail" && selectedVault !== null && (
           <CommandCenter
             key={`${account}-${selectedVault}`}
@@ -409,11 +417,11 @@ export default function WebAppPage() {
           />
         )}
 
-        {/* TAB 4: CREATE NEW VAULT */}
+        {/* CREATE NEW VAULT */}
         {tab === "new" && (
           <div className="space-y-4">
-            <button className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50" onClick={() => handleTabChange("overview")}>
-              ← Back to Dashboard
+            <button className="btn-ghost bg-white text-xs" onClick={() => handleTabChange("overview")}>
+              ← Back to dashboard
             </button>
             <CreateVault
               onCreated={(id) => {
@@ -424,13 +432,14 @@ export default function WebAppPage() {
           </div>
         )}
 
-        {/* TAB 5: VALUABLES & DEEDS */}
+        {/* VALUABLES & DEEDS */}
         {tab === "deeds" && (
-          <section className="space-y-5 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+          <section className="space-y-5 border border-neutral-200 bg-white p-6">
             <div>
-              <h2 className="font-sans text-lg font-bold text-slate-900">Tokenized Valuables &amp; Deeds</h2>
-              <p className="mt-1 text-sm text-slate-500">
-                Mint testnet Land Deeds, Academic Certificates, or Vehicle Titles to your wallet, then lock them inside any Sealed Envelope.
+              <h2 className="text-3xl leading-none">Tokenized valuables</h2>
+              <p className="mt-2 text-sm text-neutral-600">
+                Mint testnet land deeds, certificates, or vehicle titles to your wallet, then lock them inside any sealed
+                envelope.
               </p>
             </div>
             {addresses && (
@@ -438,7 +447,7 @@ export default function WebAppPage() {
                 {QUICK_DEEDS.map((d) => (
                   <button
                     key={d.ref}
-                    className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-100 disabled:opacity-50"
+                    className="btn-ghost"
                     disabled={!!busy}
                     onClick={() =>
                       quickAction(d.ref, () =>
@@ -457,14 +466,17 @@ export default function WebAppPage() {
               </div>
             )}
             {deeds.length === 0 ? (
-              <p className="text-sm text-slate-400">No tokenized deeds in your wallet yet. Mint one above to get started.</p>
+              <p className="text-sm text-neutral-500">No tokenized deeds in your wallet yet.</p>
             ) : (
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {deeds.map((d) => (
-                  <div key={String(d.tokenId)} className="rounded-lg border border-slate-200 bg-slate-50 p-4">
-                    <div className="text-sm font-bold text-slate-900">🏷️ {d.title}</div>
-                    <div className="mt-1 text-xs text-slate-500">
-                      Token #{String(d.tokenId)} · {d.category} · Ref {d.referenceId}
+                  <div key={String(d.tokenId)} className="border border-neutral-200 bg-neutral-50 p-4">
+                    <div className="bg-violet-100 inline-block px-2 py-0.5 text-[11px] font-medium text-violet-700">
+                      {d.category}
+                    </div>
+                    <div className="mt-2 text-sm font-medium text-ink">🏷️ {d.title}</div>
+                    <div className="mt-1 text-xs text-neutral-500">
+                      Token #{String(d.tokenId)} · Ref {d.referenceId}
                     </div>
                   </div>
                 ))}
@@ -473,28 +485,28 @@ export default function WebAppPage() {
           </section>
         )}
 
-        {/* TAB 6: LIVE EMAIL OUTBOX */}
+        {/* LIVE EMAIL OUTBOX */}
         {tab === "outbox" && (
-          <section className="space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+          <section className="space-y-4 border border-neutral-200 bg-white p-6">
             <div>
-              <h2 className="font-sans text-lg font-bold text-slate-900">Live Email Outbox</h2>
-              <p className="mt-1 text-sm text-slate-500">
-                Grace-period check-in warnings and beneficiary release links appear here automatically as chain timers fire.
+              <h2 className="text-3xl leading-none">Live email outbox</h2>
+              <p className="mt-2 text-sm text-neutral-600">
+                Grace-period check-in reminders and beneficiary release links appear here automatically from the chain.
               </p>
             </div>
             {emails.length === 0 ? (
-              <p className="text-sm text-slate-400">No emails triggered yet.</p>
+              <p className="text-sm text-neutral-500">No emails triggered yet.</p>
             ) : (
               <ul className="space-y-3">
                 {emails.map((e) => (
-                  <li key={e.id} className="rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm">
-                    <div className={`font-semibold ${EMAIL_KIND[e.kind]}`}>{e.subject}</div>
-                    <div className="mt-0.5 text-xs text-slate-500">
+                  <li key={e.id} className="border border-neutral-200 bg-neutral-50 p-4 text-sm">
+                    <div className={`font-medium ${EMAIL_KIND[e.kind]}`}>{e.subject}</div>
+                    <div className="mt-0.5 text-xs text-neutral-500">
                       To {e.to} · {new Date(e.at).toLocaleTimeString()} · {EMAIL_DELIVERY[e.delivery]}
                     </div>
-                    <p className="mt-2 break-words text-slate-700">{e.body}</p>
+                    <p className="mt-2 break-words text-neutral-700">{e.body}</p>
                     {e.link && (
-                      <a className="mt-2 inline-block font-medium text-hero underline" href={e.link}>
+                      <a className="mt-2 inline-block text-hero underline" href={e.link}>
                         Open claim link →
                       </a>
                     )}

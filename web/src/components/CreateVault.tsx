@@ -22,7 +22,7 @@ const PRESETS = [
 export function CreateVault({ onCreated }: { onCreated: (id: bigint) => void }) {
   const { account, addresses } = useWallet();
   const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState(() => (typeof window !== "undefined" ? localStorage.getItem("safeswitch_email") ?? "" : ""));
   const [deposit, setDeposit] = useState("0.002");
   const [preset, setPreset] = useState(0);
   const [busy, setBusy] = useState(false);

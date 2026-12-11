@@ -90,8 +90,8 @@ export function CommandCenter({ vaultId, onBack }: { vaultId: bigint; onBack?: (
   return (
     <div className="space-y-6">
       {onBack && (
-        <button className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50" onClick={onBack}>
-          ← Back to My Vaults
+        <button className="btn-ghost bg-white text-xs" onClick={onBack}>
+          ← Back to my vaults
         </button>
       )}
       <section className="card space-y-4">
