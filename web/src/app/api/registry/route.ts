@@ -5,6 +5,17 @@ import { readJson, writeJson } from "@/lib/server/store";
 
 const isEmail = (s: unknown): s is string => typeof s === "string" && /^[^\s@,]+@[^\s@,]+\.[^\s@,]+$/.test(s);
 
+export async function GET(req: NextRequest) {
+  const vaultId = req.nextUrl.searchParams.get("vaultId");
+  const addresses = getAddresses();
+  if (!addresses || !vaultId || !/^\d+$/.test(vaultId)) {
+    return NextResponse.json({ ownerEmail: null, envelopes: {} });
+  }
+  const registry = readJson<Registry>("registry.json", {});
+  const entry = registry[registryKey(addresses.safeSwitch, vaultId)] ?? { envelopes: {} };
+  return NextResponse.json({ ownerEmail: entry.ownerEmail ?? null, envelopes: entry.envelopes ?? {} });
+}
+
 /** Contact emails stay offchain. First write wins, so a registered address can't be silently redirected. */
 export async function POST(req: NextRequest) {
   const { vaultId, ownerEmail, envelopeIndex, email } = await req.json().catch(() => ({}));

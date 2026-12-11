@@ -17,9 +17,10 @@ const DEEDS = [
 ];
 const COLORS = ["bg-emerald-500", "bg-amber-400", "bg-sky-400", "bg-fuchsia-400"];
 
-export function CommandCenter({ vaultId }: { vaultId: bigint }) {
+export function CommandCenter({ vaultId, onBack }: { vaultId: bigint; onBack?: () => void }) {
   const { account, addresses } = useWallet();
   const [data, setData] = useState<{ vault: Vault; envelopes: Envelope[] } | null>(null);
+  const [contacts, setContacts] = useState<{ ownerEmail: string | null; envelopes: Record<string, string> }>({ ownerEmail: null, envelopes: {} });
   const [deeds, setDeeds] = useState<Deed[]>([]);
   const [locked, setLocked] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState<string | null>(null);
@@ -31,11 +32,16 @@ export function CommandCenter({ vaultId }: { vaultId: bigint }) {
 
   const refresh = useCallback(async () => {
     if (!addresses || !account) return;
-    const [next, owned] = await Promise.all([readVault(addresses, vaultId), readOwnedDeeds(addresses, account)]);
+    const [next, owned, reg] = await Promise.all([
+      readVault(addresses, vaultId),
+      readOwnedDeeds(addresses, account),
+      fetch(`/api/registry?vaultId=${vaultId}`, { cache: "no-store" }).then((r) => r.json()).catch(() => ({ ownerEmail: null, envelopes: {} })),
+    ]);
     const ids = next.envelopes.flatMap((e) => e.nfts.map((n) => n.tokenId));
     const titles = await Promise.all(ids.map((id) => readDeed(addresses, id)));
     setData(next);
     setDeeds(owned);
+    setContacts(reg);
     setLocked(Object.fromEntries(titles.map((d) => [String(d.tokenId), d.title])));
   }, [addresses, account, vaultId]);
 
@@ -83,9 +89,19 @@ export function CommandCenter({ vaultId }: { vaultId: bigint }) {
 
   return (
     <div className="space-y-6">
+      {onBack && (
+        <button className="btn-outline-white" onClick={onBack}>
+          ← Back to My Dashboard
+        </button>
+      )}
       <section className="card space-y-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="text-xl font-bold">{vault.name}</h2>
+          <div>
+            <h2 className="text-2xl font-bold">{vault.name}</h2>
+            {contacts.ownerEmail && (
+              <div className="text-xs text-neutral-500">Check-in alerts sent to: {contacts.ownerEmail}</div>
+            )}
+          </div>
           <div className="text-sm text-neutral-600">
             Vault #{String(vaultId)} · <span className="font-semibold text-emerald-700">{formatEther(vault.balance)} ETH</span>
             {contractUrl && (
@@ -169,12 +185,16 @@ export function CommandCenter({ vaultId }: { vaultId: bigint }) {
         )}
         <div className="grid gap-3 sm:grid-cols-2">
           {envelopes.map((e, i) => (
-            <article key={i} className="card space-y-2">
+            <article key={i} className="card space-y-2.5">
               <div className="flex items-baseline justify-between gap-2">
-                <h4 className="font-bold">✉️ {e.label}</h4>
-                <span className="text-sm text-emerald-700">{e.shareBps / 100}% · {formatEther((pool * BigInt(e.shareBps)) / 10000n)} ETH</span>
+                <h4 className="text-base font-bold">✉️ {e.label}</h4>
+                <span className="text-sm font-semibold text-emerald-700">{e.shareBps / 100}% · {formatEther((pool * BigInt(e.shareBps)) / 10000n)} ETH</span>
               </div>
-              <div className="font-mono text-xs text-neutral-500">{short(e.beneficiary)}</div>
+              <div className="space-y-1 rounded bg-neutral-50 p-2.5 text-xs text-neutral-700">
+                <div><span className="font-semibold text-neutral-500">Recipient:</span> {e.label}</div>
+                <div><span className="font-semibold text-neutral-500">Email:</span> {contacts.envelopes[String(i)] ?? "Not set"}</div>
+                <div className="truncate font-mono"><span className="font-sans font-semibold text-neutral-500">Wallet:</span> {e.beneficiary}</div>
+              </div>
               {e.nfts.map((n) => (
                 <div key={String(n.tokenId)} className="text-sm">🏷️ {locked[String(n.tokenId)] ?? `Token #${n.tokenId}`}</div>
               ))}
