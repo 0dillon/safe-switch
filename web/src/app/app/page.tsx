@@ -77,6 +77,11 @@ export default function WebAppPage() {
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [copiedAddr, setCopiedAddr] = useState(false);
+  const [editingSchedule, setEditingSchedule] = useState(false);
+  const [ciValue, setCiValue] = useState("30");
+  const [ciUnit, setCiUnit] = useState<"1" | "60" | "3600" | "86400">("86400");
+  const [grValue, setGrValue] = useState("7");
+  const [grUnit, setGrUnit] = useState<"1" | "60" | "3600" | "86400">("86400");
   const now = useChainNow();
 
   useEffect(() => {
@@ -194,6 +199,25 @@ export default function WebAppPage() {
           args: [v.id],
         });
       }
+    });
+  }
+
+  /** Applies a custom check-in interval and grace period across all active/grace vaults. */
+  async function handleSaveSchedule(e: React.FormEvent) {
+    e.preventDefault();
+    if (!account || !addresses || activeOrGraceVaults.length === 0) return;
+    const intervalSec = BigInt(Math.max(1, Math.floor(Number(ciValue || 0) * Number(ciUnit))));
+    const graceSec = BigInt(Math.max(1, Math.floor(Number(grValue || 0) * Number(grUnit))));
+    await quickAction("global-schedule", async () => {
+      for (const v of activeOrGraceVaults) {
+        await sendTx(account, {
+          address: addresses.safeSwitch,
+          abi: safeSwitchAbi,
+          functionName: "setTimers",
+          args: [v.id, intervalSec, graceSec],
+        });
+      }
+      setEditingSchedule(false);
     });
   }
 
@@ -466,6 +490,13 @@ export default function WebAppPage() {
                       >
                         {busy === "global-checkin" ? "Confirming check-in…" : "Confirm check-in and reset timer"}
                       </button>
+                      <button
+                        className="btn-outline-white py-3 text-sm"
+                        disabled={!!busy}
+                        onClick={() => setEditingSchedule((s) => !s)}
+                      >
+                        {editingSchedule ? "Close schedule" : "Set check-in & grace period"}
+                      </button>
                       {!allDemoArmed && (
                         <button
                           className="btn-outline-white py-3 text-sm"
@@ -486,6 +517,109 @@ export default function WebAppPage() {
                     </button>
                   )}
                 </div>
+
+                {/* Custom Schedule Editor */}
+                {editingSchedule && activeOrGraceVaults.length > 0 && (
+                  <form
+                    onSubmit={handleSaveSchedule}
+                    className="space-y-4 border border-white/25 bg-white/10 p-4 backdrop-blur-xs"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="text-xs font-medium tracking-widest text-white/80 uppercase">
+                        Update shared check-in schedule
+                      </div>
+                      <div className="flex flex-wrap gap-1.5 text-[11px]">
+                        {[
+                          { label: "20s / 15s (Demo)", ci: "20", ciu: "1" as const, gr: "15", gru: "1" as const },
+                          { label: "2m / 1m", ci: "2", ciu: "60" as const, gr: "1", gru: "60" as const },
+                          { label: "30d / 7d", ci: "30", ciu: "86400" as const, gr: "7", gru: "86400" as const },
+                          { label: "90d / 14d", ci: "90", ciu: "86400" as const, gr: "14", gru: "86400" as const },
+                        ].map((p) => (
+                          <button
+                            key={p.label}
+                            type="button"
+                            onClick={() => {
+                              setCiValue(p.ci);
+                              setCiUnit(p.ciu);
+                              setGrValue(p.gr);
+                              setGrUnit(p.gru);
+                            }}
+                            className="border border-white/30 px-2 py-0.5 text-white/90 hover:bg-white/15"
+                          >
+                            {p.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <div>
+                        <label className="mb-1 block text-[11px] tracking-wide text-white/75 uppercase">
+                          Check-in interval
+                        </label>
+                        <div className="flex gap-2">
+                          <input
+                            type="number"
+                            min="1"
+                            required
+                            value={ciValue}
+                            onChange={(e) => setCiValue(e.target.value)}
+                            className="input flex-1"
+                          />
+                          <select
+                            value={ciUnit}
+                            onChange={(e) => setCiUnit(e.target.value as "1" | "60" | "3600" | "86400")}
+                            className="input w-28"
+                          >
+                            <option value="1">Seconds</option>
+                            <option value="60">Minutes</option>
+                            <option value="3600">Hours</option>
+                            <option value="86400">Days</option>
+                          </select>
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="mb-1 block text-[11px] tracking-wide text-white/75 uppercase">
+                          Grace period
+                        </label>
+                        <div className="flex gap-2">
+                          <input
+                            type="number"
+                            min="1"
+                            required
+                            value={grValue}
+                            onChange={(e) => setGrValue(e.target.value)}
+                            className="input flex-1"
+                          />
+                          <select
+                            value={grUnit}
+                            onChange={(e) => setGrUnit(e.target.value as "1" | "60" | "3600" | "86400")}
+                            className="input w-28"
+                          >
+                            <option value="1">Seconds</option>
+                            <option value="60">Minutes</option>
+                            <option value="3600">Hours</option>
+                            <option value="86400">Days</option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-end gap-2">
+                      <button
+                        type="button"
+                        className="btn-outline-white text-xs"
+                        onClick={() => setEditingSchedule(false)}
+                      >
+                        Cancel
+                      </button>
+                      <button type="submit" className="btn-white text-xs" disabled={!!busy}>
+                        {busy === "global-schedule" ? "Saving onchain…" : "Save schedule onchain"}
+                      </button>
+                    </div>
+                  </form>
+                )}
               </div>
             </section>
 
