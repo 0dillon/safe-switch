@@ -39,14 +39,14 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 bg-hero text-white">
       <div className="flex h-[4.25rem] items-center gap-3 px-4 sm:px-6">
-        <Link href="/" className="flex items-center gap-2.5">
+        <a href="/" className="flex items-center gap-2.5">
           <span className="grid size-8 place-items-center rounded-full bg-white text-hero">
             <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden="true">
               <path d="M12 2c5 3 8 7 8 11h-5v9H9v-9H4C4 9 7 5 12 2Z" />
             </svg>
           </span>
           <span className="text-lg font-medium">SafeSwitch</span>
-        </Link>
+        </a>
         <nav className="ml-16 hidden gap-7 text-xs tracking-wide uppercase md:flex">
           <a href="/app">App</a>
           <a href="/#how">How it works</a>

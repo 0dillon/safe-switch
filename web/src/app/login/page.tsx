@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Notice, short } from "@/components/ui";
@@ -58,14 +57,14 @@ export default function LoginPage() {
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-navy/85 to-transparent" />
 
         <div className="relative z-10 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2.5">
+          <a href="/" className="flex items-center gap-2.5">
             <span className="grid size-8 place-items-center rounded-full bg-white text-hero">
               <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden="true">
                 <path d="M12 2c5 3 8 7 8 11h-5v9H9v-9H4C4 9 7 5 12 2Z" />
               </svg>
             </span>
             <span className="text-lg font-medium">SafeSwitch</span>
-          </Link>
+          </a>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-white/30 px-3 py-1 text-[11px] tracking-wide uppercase">
             <span className="size-1.5 rounded-full bg-emerald-300" />
             {chain.name}
@@ -104,9 +103,9 @@ export default function LoginPage() {
         </div>
 
         <div className="relative z-10 flex items-center justify-between text-xs text-white/80">
-          <Link href="/" className="underline underline-offset-4 hover:text-white">
+          <a href="/" className="underline underline-offset-4 hover:text-white">
             Back to home
-          </Link>
+          </a>
           <span>Testnet prototype · Test funds only</span>
         </div>
       </section>

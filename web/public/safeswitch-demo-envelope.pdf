@@ -1,0 +1,41 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >> endobj
+4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
+6 0 obj << /Length 2002 >> stream
+0.106 0.282 0.910 rg 0 715 612 77 re f
+0.95 0.95 0.96 rg 48 256 516 88 re f
+1 1 1 rg BT /F2 11 Tf 56 746 Td (SAFESWITCH  |  BUILD ONCHAIN LAGOS  |  BASE SEPOLIA) Tj ET
+0.04 0.04 0.06 rg BT /F1 26 Tf 56 678 Td (Official Legacy Envelope) Tj ET
+0.15 0.15 0.18 rg BT /F1 11 Tf 56 650 Td (Status: UNLOCKED ONCHAIN \(Live Demo\)) Tj ET
+0.15 0.15 0.18 rg BT /F1 13 Tf 56 598 Td (Hi there,) Tj ET
+0.15 0.15 0.18 rg BT /F1 13 Tf 56 570 Td (If you are opening this PDF, I am not dead yet -- this is just a live demo.) Tj ET
+0.15 0.15 0.18 rg BT /F1 13 Tf 56 548 Td (But if I were, this is what I would have really wanted you to have.) Tj ET
+0.15 0.15 0.18 rg BT /F2 12 Tf 56 498 Td (How this reached your inbox automatically:) Tj ET
+0.15 0.15 0.18 rg BT /F1 11 Tf 68 474 Td (1. The owner missed their check-in deadline on Base Sepolia.) Tj ET
+0.15 0.15 0.18 rg BT /F1 11 Tf 68 454 Td (2. The grace period expired after sending escalating warning emails.) Tj ET
+0.15 0.15 0.18 rg BT /F1 11 Tf 68 434 Td (3. SafeSwitch.sol unlocked permanently via block.timestamp -- no admin or server) Tj ET
+0.15 0.15 0.18 rg BT /F1 11 Tf 80 418 Td (could release it early or stop a family from claiming later.) Tj ET
+0.15 0.15 0.18 rg BT /F1 11 Tf 68 396 Td (4. Beneficiaries can now claim their ETH share, tokenized deeds \(ERC-721\),) Tj ET
+0.15 0.15 0.18 rg BT /F1 11 Tf 80 380 Td (and browser-encrypted final letters, voice notes, videos, or documents.) Tj ET
+0.15 0.15 0.18 rg BT /F2 11 Tf 56 324 Td (VERIFIED BASE SEPOLIA CONTRACTS) Tj ET
+0.15 0.15 0.18 rg BT /F1 10 Tf 56 304 Td (SafeSwitch: 0x28259bb0490f5ee3100e61f42295a89b901d6d8b) Tj ET
+0.15 0.15 0.18 rg BT /F1 10 Tf 56 288 Td (DemoDeed:   0x8cb2eef0dbfe309ceefe60b7c46363533fc400b5) Tj ET
+0.15 0.15 0.18 rg BT /F1 10 Tf 56 272 Td (Explorer:   https://sepolia.basescan.org/address/0x28259bb0490f5ee3100e61f42295a89b901d6d8b) Tj ET
+0.15 0.15 0.18 rg BT /F1 10 Tf 56 96 Td (SafeSwitch -- For the ones we leave behind. Testnet prototype only; not a legal will.) Tj ET
+endstream endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer << /Size 7 /Root 1 0 R >>
+startxref
+2449
+%%EOF

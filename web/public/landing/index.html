@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SafeSwitch: For the ones we leave behind</title>
+  <meta name="description" content="Seal money, keepsakes and your last words for anyone you choose. It stays shut while you check in, and finds its way to them if you go quiet.">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&display=swap">
+  <link rel="stylesheet" href="/landing/styles.css">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top">
+    <span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c5 3 8 7 8 11h-5v9H9v-9H4C4 9 7 5 12 2Z"/></svg></span>
+    SafeSwitch
+  </a>
+  <nav class="links" id="links" aria-label="Page sections">
+    <a href="#app">Your vault</a>
+    <a href="#how">How it works</a>
+    <a href="#envelopes">Envelopes</a>
+    <a href="#inside">What you can leave</a>
+    <a href="#trust">Trust</a>
+    <a href="#faq">Questions</a>
+    <a class="in-menu" href="/login">Sign in</a>
+  </nav>
+  <div class="nav-actions">
+    <a class="signin" href="/login">Sign in</a>
+    <a class="btn blue small" href="/login">Get started</a>
+    <button class="menu" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="links"><i></i><i></i></button>
+  </div>
+  <span class="progress" id="progress"></span>
+</header>
+
+<main id="top">
+
+  <!-- ───────────── Hero: headline over the living field ───────────── -->
+  <section class="hero" id="hero">
+    <div class="floaters" aria-hidden="true">
+      <span style="--l:7%;--t:30%;--s:1;--d:0s"></span>
+      <span style="--l:17%;--t:17%;--s:.6;--d:-4s"></span>
+      <span style="--l:86%;--t:24%;--s:.9;--d:-7s"></span>
+      <span style="--l:76%;--t:44%;--s:.55;--d:-2s"></span>
+      <span style="--l:92%;--t:56%;--s:.7;--d:-9s"></span>
+    </div>
+    <div class="hero-copy" id="heroCopy">
+      <h1><span class="line"><span style="--i:1">For the ones</span></span><span class="line"><span style="--i:2">we <em>leave behind</em></span></span></h1>
+      <p class="enter" style="--i:4">Seal money, keepsakes and your last words for anyone you choose. It stays shut while you check in. If you go quiet, it finds its way to them.</p>
+      <div class="cta-row enter" style="--i:5">
+        <a class="btn white" href="/login">Create your vault <span class="arrow">→</span></a>
+        <a class="btn glass" href="#how"><span class="play">▶</span> How it works</a>
+      </div>
+    </div>
+    <canvas class="field" data-hills aria-hidden="true" width="1440" height="617"></canvas>
+    <div class="marquee" aria-label="Leave something for anyone">
+      <div class="track" id="track">
+        <span>A partner</span><i>✿</i><span>Your mum</span><i>✿</i><span>A best friend</span><i>✿</i><span>The kids</span><i>✿</i><span>A sibling</span><i>✿</i><span>A mentor</span><i>✿</i><span>A cause you love</span><i>✿</i>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── The app ───────────── -->
+  <section class="product" id="app">
+    <div class="center-head">
+      <h2 class="reveal" style="--i:1">Everything you've set aside,<br>on one quiet page</h2>
+      <p class="reveal" style="--i:2">This is the SafeSwitch dashboard. Move time forward and watch what happens when someone stops checking in.</p>
+    </div>
+
+    <div class="timeline reveal" role="group" aria-label="Move time forward">
+      <span class="thumb" id="thumb"></span>
+      <button type="button" data-when="0" aria-pressed="true"><b>Today</b><small>You're checking in</small></button>
+      <button type="button" data-when="1" aria-pressed="false"><b>Day 31</b><small>7-day grace period</small></button>
+      <button type="button" data-when="2" aria-pressed="false"><b>Day 38</b><small>Envelopes open</small></button>
+    </div>
+
+    <div class="app reveal" id="mock" data-when="0" data-view="home">
+      <aside>
+        <div class="app-brand"><span class="logo blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c5 3 8 7 8 11h-5v9H9v-9H4C4 9 7 5 12 2Z"/></svg></span>SafeSwitch</div>
+        <a class="app-new" href="/login">+ Create new vault</a>
+        <small class="app-label">Workspace</small>
+        <div class="app-tabs">
+          <button type="button" data-tab="home" aria-selected="true">Dashboard</button>
+          <button type="button" data-tab="deeds" aria-selected="false">Valuables &amp; Deeds <em>2</em></button>
+          <button type="button" data-tab="mail" aria-selected="false">Email Outbox <em id="mailCount" hidden>0</em></button>
+        </div>
+        <div class="app-user"><b>Chidi</b><span>0x7099…79C8</span><i>● Base Sepolia</i></div>
+      </aside>
+
+      <div class="app-main">
+        <div class="app-top"><span>SafeSwitch / <b id="appTitle">Account Overview</b></span><span class="app-chip">● 0x7099…79C8</span></div>
+        <div class="app-body">
+
+          <div class="view" data-view="home">
+            <div class="welcome">
+              <small>Personal account</small>
+              <strong>Welcome back, Chidi</strong>
+              <span id="welcomeNote">Next check-in in 30 days</span>
+            </div>
+            <div class="stats">
+              <div><small>Wallet balance</small><b>0.0480 ETH</b></div>
+              <div><small>Locked in vaults</small><b class="green">0.0100 ETH</b></div>
+              <div><small>Active vaults</small><b id="statActive">1</b></div>
+              <div><small>Protected people</small><b>3</b></div>
+            </div>
+            <div class="vault">
+              <div class="vault-head">
+                <div><small>Vault #1</small><strong>For my people</strong><span>Locked balance: <b>0.01 ETH</b></span></div>
+                <em class="badge-state" id="badge">● Active</em>
+              </div>
+              <div class="people-box">
+                <small>Beneficiaries (3)</small>
+                <ul>
+                  <li><span>✉️ Amaka<i>partner · amaka@example.com</i></span><em>40%</em></li>
+                  <li><span>✉️ Mum<i>mum@example.com</i></span><em>35%</em></li>
+                  <li><span>✉️ Femi<i>best friend · femi@example.com</i></span><em>25%</em></li>
+                </ul>
+              </div>
+              <div class="vault-actions">
+                <a href="/login" class="a-ink">Open &amp; update →</a>
+                <button type="button" id="checkIn">💚 Check in</button>
+                <span class="toast" id="toast" role="status"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="view" data-view="deeds">
+            <div class="deed-grid">
+              <div><em>Land</em><b>🏷️ Plot 42 Lekki Phase 1 Land Deed</b><small>In Amaka's envelope</small></div>
+              <div><em>Certificate</em><b>🏷️ B.Sc Computer Science Certificate</b><small>In Mum's envelope</small></div>
+            </div>
+          </div>
+
+          <div class="view" data-view="mail">
+            <ul class="mails" id="mails"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="fineprint">An interactive illustration with made-up people and amounts.</p>
+  </section>
+
+  <!-- ───────────── How it works: pinned scroll story ───────────── -->
+  <section class="story" id="how">
+    <div class="pin" data-stage="0" id="pin">
+      <div class="story-copy">
+        <h2>One small habit.<br>A lifetime of cover.</h2>
+        <ol class="stages">
+          <li><h3>You're here</h3><p>Tap "Check in" once a month. Everything stays sealed, and nobody can open it. Not even us.</p></li>
+          <li><h3>You go quiet</h3><p>Miss it and a 7-day grace period begins. We email you to ask if you're okay. One tap and all is calm again.</p></li>
+          <li><h3>It reaches them</h3><p>If the 7 days pass in silence, each person gets a link to open the envelope you made for them.</p></li>
+        </ol>
+      </div>
+      <div class="story-stage">
+        <div class="dial">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <circle class="ring-bg" cx="100" cy="100" r="88"/>
+            <circle class="ring" id="ring" cx="100" cy="100" r="88" pathLength="100"/>
+          </svg>
+          <div class="dial-text"><small>Day</small><strong id="day">1</strong><span id="dayState">All is well</span></div>
+        </div>
+        <div class="mini-envs">
+          <div class="mini"><i class="paper"></i><i class="front"></i><b>🔒</b><em>Amaka</em></div>
+          <div class="mini"><i class="paper"></i><i class="front"></i><b>🔒</b><em>Mum</em></div>
+          <div class="mini"><i class="paper"></i><i class="front"></i><b>🔒</b><em>Femi</em></div>
+        </div>
+        <img class="stage-grass" data-grass="hill" alt="">
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── Envelopes ───────────── -->
+  <section class="envelopes" id="envelopes">
+    <div class="center-head">
+      <h2 class="reveal" style="--i:1">Say it to each of them,<br>in your own way</h2>
+      <p class="reveal" style="--i:2">Family, friends, anyone at all. They don't need an account. Pick a person and open their envelope.</p>
+    </div>
+
+    <div class="env-stage reveal">
+      <div class="people" role="tablist" aria-label="Example envelopes">
+        <button role="tab" aria-selected="true" data-person="0"><span class="avatar a">A</span><span><b>Amaka</b><small>My partner</small></span></button>
+        <button role="tab" aria-selected="false" data-person="1"><span class="avatar b">M</span><span><b>Mum</b><small>Always</small></span></button>
+        <button role="tab" aria-selected="false" data-person="2"><span class="avatar c">F</span><span><b>Femi</b><small>Best friend since school</small></span></button>
+      </div>
+      <div class="envelope-scene">
+        <div class="envelope" id="envelope">
+          <div class="env-back"></div>
+          <div class="letter">
+            <small id="envFor"></small>
+            <p id="envLetter"></p>
+            <ul id="envItems"></ul>
+          </div>
+          <div class="env-front"></div>
+          <div class="env-flap"></div>
+          <div class="seal">♥</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── What you can leave ───────────── -->
+  <section class="inside" id="inside">
+    <div class="center-head">
+      <h2 class="reveal" style="--i:1">More than money</h2>
+      <p class="reveal" style="--i:2">The things people go looking for, and the things they wish they'd heard.</p>
+    </div>
+
+    <div class="cards">
+      <article class="tile reveal" data-tile>
+        <i class="arc"></i>
+        <div class="scene discs" id="discs"><span class="rod"></span><span class="d d1">Ξ</span><span class="d d2">♥</span></div>
+        <img data-grass="hill" alt="">
+        <div class="tile-text"><h3>A helping hand</h3><p>Money for the hard weeks, split exactly how you'd want. Go on, give it a fling.</p></div>
+      </article>
+
+      <article class="tile reveal" style="--i:1" data-tile>
+        <i class="arc"></i>
+        <div class="scene deeds">
+          <div class="deed"><small>Land deed</small><b>Plot 42, Lekki</b><span>LK1-042</span></div>
+          <div class="deed"><small>Certificate</small><b>Computer Science</b><span>UNILAG 2019</span></div>
+          <div class="deed"><small>Vehicle title</small><b>Toyota Camry</b><span>LAG-482-KJA</span></div>
+        </div>
+        <img data-grass="hill" alt="">
+        <div class="tile-text"><h3>The important papers</h3><p>Deeds and certificates, handed to the right person. Demo tokens for now.</p></div>
+      </article>
+
+      <article class="tile reveal full" data-tile id="voice">
+        <i class="arc"></i>
+        <img data-grass="close" alt="">
+        <div class="scene voice">
+          <div class="voice-head"><span><button type="button" class="playbtn" id="play" aria-label="Play the example">▶</button>A voice note for Mum</span><strong id="voiceTime">0:00</strong></div>
+          <div class="wave" id="wave"></div>
+        </div>
+        <div class="tile-text"><h3>Your own words</h3><p>A letter, a voice note, a little video. Locked with a passphrase before it ever leaves your phone or laptop.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ───────────── Trust ───────────── -->
+  <section class="trust" id="trust">
+    <div class="center-head">
+      <h2 class="reveal" style="--i:1">What we promise,<br>and what we don't</h2>
+      <p class="reveal" style="--i:2">This is about people you love, so here it is without the fine print.</p>
+    </div>
+
+    <div class="split">
+      <div class="box reveal">
+        <h3>You can count on</h3>
+        <ul class="ticks">
+          <li>Money and deeds are held by a public contract that nobody can edit, including us.</li>
+          <li>Nothing opens until your check-in date and the 7 days after it have passed.</li>
+          <li>Only the person you chose can open their envelope.</li>
+          <li>If anyone alters your message, it shows.</li>
+        </ul>
+      </div>
+      <div class="box reveal" style="--i:1">
+        <h3>Be aware that</h3>
+        <ul class="ticks warn">
+          <li>Messages and email reminders rely on our server being up.</li>
+          <li>The delay on messages is enforced by the app. Someone with the locked file and your passphrase could read it early.</li>
+          <li>If the passphrase is lost, the message is lost.</li>
+          <li>This is a testnet preview, not a legal will. Use test funds only.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="hash reveal">
+      <div>
+        <h3>How we spot a changed message</h3>
+        <p>Every message gets a fingerprint. Change one letter and watch the whole thing change.</p>
+        <textarea id="hashIn" rows="3" aria-label="Message to fingerprint" spellcheck="false">Dear Femi, the guitar is yours.</textarea>
+      </div>
+      <output id="hashOut" aria-live="polite"></output>
+    </div>
+
+    <p class="contracts reveal">See for yourself on BaseScan:
+      <a target="_blank" rel="noreferrer" href="https://sepolia.basescan.org/address/0x28259bb0490f5ee3100e61f42295a89b901d6d8b">vault contract ↗</a>
+      <a target="_blank" rel="noreferrer" href="https://sepolia.basescan.org/address/0x8cb2eef0dbfe309ceefe60b7c46363533fc400b5">deed contract ↗</a>
+    </p>
+  </section>
+
+  <!-- ───────────── FAQ ───────────── -->
+  <section class="faq" id="faq">
+    <div class="center-head">
+      <h2 class="reveal" style="--i:1">Before you seal anything</h2>
+    </div>
+    <div class="items">
+      <div class="item reveal"><button aria-expanded="false">Does the other person need to sign up?<i></i></button><div class="answer"><div><p>No. You add their name, email and wallet address. When the time comes they get a link and open it with that wallet.</p></div></div></div>
+      <div class="item reveal"><button aria-expanded="false">What if I'm just away for a while?<i></i></button><div class="answer"><div><p>Miss a check-in and you still have 7 days, with reminders in your inbox. A single tap resets everything.</p></div></div></div>
+      <div class="item reveal"><button aria-expanded="false">Can I change my mind?<i></i></button><div class="answer"><div><p>Yes. You can cancel and take everything back at any time before the first person claims.</p></div></div></div>
+      <div class="item reveal"><button aria-expanded="false">Is it only for family?<i></i></button><div class="answer"><div><p>Not at all. A partner, a friend, a neighbour, a cause: anyone with a wallet address.</p></div></div></div>
+      <div class="item reveal"><button aria-expanded="false">Is this a legal will?<i></i></button><div class="answer"><div><p>No. It's an early, unaudited preview on a test network, and the deed tokens don't prove real-world ownership.</p></div></div></div>
+    </div>
+  </section>
+
+  <!-- ───────────── Final call ───────────── -->
+  <section class="final">
+    <div class="final-copy">
+      <h2 class="reveal">Who would you<br>write to first?</h2>
+      <p class="reveal" style="--i:1">It takes a few minutes. They'll keep it for a lifetime.</p>
+      <div class="cta-row reveal" style="--i:2">
+        <a class="btn white" href="/login">Create your vault <span class="arrow">→</span></a>
+        <a class="btn glass" href="#top">Back to the top</a>
+      </div>
+    </div>
+    <canvas class="field" data-hills aria-hidden="true" width="1440" height="617"></canvas>
+    <footer>
+      <b>SafeSwitch</b>
+    </footer>
+  </section>
+</main>
+
+<script src="/landing/grass.js"></script>
+<script src="/landing/main.js"></script>
+</body>
+</html>

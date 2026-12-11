@@ -5,6 +5,7 @@ export const dynamic = "force-dynamic";
 
 /** Live Email Outbox: every email the app has sent (or would have sent). */
 export async function GET() {
+  if (process.env.VERCEL) await sweep().catch(() => {});
   return NextResponse.json({ emails: readOutbox().reverse() });
 }
 

@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { short } from "@/components/ui";
@@ -121,9 +120,9 @@ export function AppShell({
             </button>
           </div>
           <div className="border-t border-neutral-100 pt-2">
-            <Link href="/" className="text-xs text-neutral-400 hover:text-ink">
+            <a href="/" className="text-xs text-neutral-400 hover:text-ink">
               Back to home
-            </Link>
+            </a>
           </div>
         </div>
       </aside>

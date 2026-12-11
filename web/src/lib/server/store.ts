@@ -1,7 +1,8 @@
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 
-const DIR = path.join(process.cwd(), ".data");
+const DIR = process.env.VERCEL ? path.join(os.tmpdir(), "safeswitch-data") : path.join(process.cwd(), ".data");
 
 export function readJson<T>(name: string, fallback: T): T {
   try {

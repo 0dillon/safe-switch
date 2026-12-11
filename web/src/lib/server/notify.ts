@@ -1,3 +1,6 @@
+import fs from "node:fs";
+import path from "node:path";
+import nodemailer from "nodemailer";
 import { publicClient } from "../chain";
 import { safeSwitchAbi } from "../contracts";
 import { readVault } from "../data";
@@ -13,21 +16,55 @@ export const readOutbox = () => readJson<Email[]>("outbox.json", []);
 
 const appUrl = () => (process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000").replace(/\/$/, "");
 
-async function deliver(email: Omit<Email, "at" | "delivery">) {
+function resolveAttachment(): { filename: string; path: string } | null {
+  const custom = path.join(process.cwd(), ".data", "demo.pdf");
+  if (fs.existsSync(custom)) return { filename: "SafeSwitch-Legacy-Envelope.pdf", path: custom };
+  const fallback = path.join(process.cwd(), "public", "safeswitch-demo-envelope.pdf");
+  if (fs.existsSync(fallback)) return { filename: "SafeSwitch-Legacy-Envelope.pdf", path: fallback };
+  return null;
+}
+
+async function deliver(email: Omit<Email, "at" | "delivery">, attachPdf = false) {
   if (readOutbox().some((e) => e.id === email.id)) return;
 
   let delivery: Email["delivery"] = "outbox-only";
-  const key = process.env.RESEND_API_KEY;
-  if (key) {
+  const textBody = email.link ? `${email.body}\n\nOpen envelope: ${email.link}` : email.body;
+
+  // 1. Prefer Gmail / SMTP via Nodemailer (works with any recipient email, supports PDF attachments)
+  const smtpUser = process.env.SMTP_USER?.trim();
+  const smtpPass = process.env.SMTP_PASS?.replace(/\s+/g, "");
+  if (smtpUser && smtpPass) {
+    try {
+      const transporter = nodemailer.createTransport({
+        host: process.env.SMTP_HOST || "smtp.gmail.com",
+        port: Number(process.env.SMTP_PORT || 465),
+        secure: Number(process.env.SMTP_PORT || 465) === 465,
+        auth: { user: smtpUser, pass: smtpPass },
+      });
+      const attachment = attachPdf ? resolveAttachment() : null;
+      await transporter.sendMail({
+        from: process.env.SMTP_FROM || `SafeSwitch <${smtpUser}>`,
+        to: email.to,
+        subject: email.subject,
+        text: textBody,
+        attachments: attachment ? [attachment] : [],
+      });
+      delivery = "sent";
+    } catch (e) {
+      delivery = "failed";
+      console.error("SMTP delivery failed:", e);
+    }
+  } else if (process.env.RESEND_API_KEY) {
+    // 2. Fallback to Resend API
     try {
       const res = await fetch("https://api.resend.com/emails", {
         method: "POST",
-        headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+        headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
         body: JSON.stringify({
           from: process.env.RESEND_FROM || "SafeSwitch <onboarding@resend.dev>",
           to: email.to,
           subject: email.subject,
-          text: email.link ? `${email.body}\n\n${email.link}` : email.body,
+          text: textBody,
         }),
         signal: AbortSignal.timeout(8000),
       });
@@ -38,6 +75,7 @@ async function deliver(email: Omit<Email, "at" | "delivery">) {
       console.error("Resend unreachable:", e);
     }
   }
+
   writeJson("outbox.json", [...readOutbox(), { ...email, at: Date.now(), delivery }]);
 }
 
@@ -64,24 +102,23 @@ async function run() {
       if (state === STATE.GRACE && entry.ownerEmail) {
         const cycle = `${key}:${vault.lastCheckIn}`;
         const unlockAt = Number(vault.lastCheckIn + vault.checkInInterval + vault.gracePeriod);
-        const link = `${appUrl()}/`;
+        const link = `${appUrl()}/app`;
         await deliver({
           id: `${cycle}:warning`,
           to: entry.ownerEmail,
           kind: "warning",
-          subject: "Grace Period Warning #1: are you okay?",
-          body: `You missed your check-in for "${vault.name}". Check in before your envelopes unlock.`,
+          subject: "SafeSwitch Grace Period Warning #1: Are you okay?",
+          body: `You missed your check-in for "${vault.name}". Open your dashboard and check in before your Legacy Envelopes unlock.`,
           link,
         });
-        // Compare against chain time: the server clock can drift from block timestamps.
         const { timestamp } = await publicClient.getBlock();
         if (unlockAt - Number(timestamp) <= Number(vault.gracePeriod) / 2) {
           await deliver({
             id: `${cycle}:final`,
             to: entry.ownerEmail,
             kind: "final",
-            subject: "Final Warning: envelopes unlocking soon",
-            body: `"${vault.name}" unlocks at ${new Date(unlockAt * 1000).toUTCString()}. Check in now to keep it sealed.`,
+            subject: "SafeSwitch Final Warning: Envelopes unlocking soon",
+            body: `"${vault.name}" unlocks at ${new Date(unlockAt * 1000).toUTCString()}. Check in now to keep everything sealed.`,
             link,
           });
         }
@@ -91,14 +128,17 @@ async function run() {
         for (const [index, to] of Object.entries(entry.envelopes)) {
           const envelope = envelopes[Number(index)];
           if (!envelope || envelope.claimed) continue;
-          await deliver({
-            id: `${key}:release:${index}`,
-            to,
-            kind: "release",
-            subject: `Your Sealed Envelope from ${vault.name} is ready`,
-            body: `Dear ${envelope.label}, a sealed envelope was left for you. Open the link and connect the wallet ${envelope.beneficiary} to claim it.`,
-            link: `${appUrl()}/claim/${vaultId}?env=${index}`,
-          });
+          await deliver(
+            {
+              id: `${key}:release:${index}`,
+              to,
+              kind: "release",
+              subject: `A Sealed Envelope from ${vault.name} just unlocked for you`,
+              body: `Hi ${envelope.label},\n\nIf you're getting this email, I'm not dead yet — this is just a live SafeSwitch demo. But if I were dead, I would've really wanted you to have this (attached PDF + your onchain envelope from "${vault.name}").\n\nAssigned wallet: ${envelope.beneficiary}`,
+              link: `${appUrl()}/claim/${vaultId}?env=${index}`,
+            },
+            true,
+          );
         }
       }
     } catch (e) {
