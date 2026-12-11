@@ -48,7 +48,7 @@ export function Header() {
           <span className="text-lg font-medium">SafeSwitch</span>
         </Link>
         <nav className="ml-16 hidden gap-7 text-xs tracking-wide uppercase md:flex">
-          <a href="/">Vault</a>
+          <a href="/app">App</a>
           <a href="/#how">How it works</a>
           <a href="/deploy">Setup</a>
         </nav>
@@ -59,9 +59,9 @@ export function Header() {
               <span className="absolute -top-1.5 -right-1.5 rounded-full bg-rose-500 px-1.5 text-xs">{unread}</span>
             )}
           </button>
-          <button className="btn-white h-10" onClick={connect}>
-            {account ? short(account) : "Connect Wallet"}
-          </button>
+          <Link href={account ? "/app" : "/login"} className="btn-white flex h-10 items-center">
+            {account ? `Dashboard (${short(account)})` : "Sign In"}
+          </Link>
         </div>
       </div>
       {error && (

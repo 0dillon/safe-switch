@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Header } from "@/components/Header";
+import { MarketingChrome } from "@/components/MarketingChrome";
 import { WalletProvider } from "@/lib/wallet";
 import "./globals.css";
 
@@ -20,11 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <WalletProvider>
-          <Header />
-          <main>{children}</main>
-          <footer className="bg-white px-6 py-6 text-center text-xs text-neutral-500">
-            Testnet prototype. Test funds only. Not a legal will.
-          </footer>
+          <MarketingChrome>{children}</MarketingChrome>
         </WalletProvider>
       </body>
     </html>

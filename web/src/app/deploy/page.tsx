@@ -87,7 +87,7 @@ export default function Deploy() {
           <div>Deployed ✓</div>
           <div className="font-mono text-xs">SafeSwitch: {addresses.safeSwitch}</div>
           <div className="font-mono text-xs">DemoDeed: {addresses.demoDeed}</div>
-          <a className="underline" href="/">
+          <a className="underline" href="/app">
             Go to your dashboard →
           </a>
         </Notice>
