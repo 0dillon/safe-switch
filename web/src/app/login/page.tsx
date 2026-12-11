@@ -73,8 +73,7 @@ export default function LoginPage() {
         </div>
 
         <div className="relative z-10 my-16 max-w-lg space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/30 py-1 pr-4 pl-1 text-[11px] tracking-wide uppercase">
-            <span className="grid size-6 place-items-center rounded-full bg-white text-hero">≋</span>
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/30 px-4 py-1.5 text-[11px] tracking-widest uppercase">
             LEGACY ENVELOPES
           </div>
           <h1 className="text-5xl leading-[0.98] sm:text-6xl">
@@ -85,20 +84,20 @@ export default function LoginPage() {
             it&apos;s needed.
           </h1>
           <p className="max-w-md text-base leading-relaxed text-white/85">
-            Lock emergency ETH, tokenized land deeds, and encrypted final messages for the people you love. One tap keeps
-            everything sealed while you&apos;re here.
+            Lock emergency ETH, tokenized land deeds, and encrypted final messages for the people you love. One check-in
+            keeps every vault sealed while you&apos;re here.
           </p>
           <ul className="space-y-2.5 border-t border-white/20 pt-5 text-sm text-white/85">
-            <li className="flex items-center gap-2.5">
-              <span className="grid size-5 place-items-center rounded-full bg-white/15 text-xs">✓</span>
-              Onchain check-in timer &amp; grace period on Base Sepolia
+            <li className="flex items-center gap-3">
+              <span className="size-1.5 rounded-full bg-white" />
+              One shared onchain dead-man&apos;s switch across all vaults
             </li>
-            <li className="flex items-center gap-2.5">
-              <span className="grid size-5 place-items-center rounded-full bg-white/15 text-xs">✓</span>
+            <li className="flex items-center gap-3">
+              <span className="size-1.5 rounded-full bg-white" />
               Zero signup required for family beneficiaries
             </li>
-            <li className="flex items-center gap-2.5">
-              <span className="grid size-5 place-items-center rounded-full bg-white/15 text-xs">✓</span>
+            <li className="flex items-center gap-3">
+              <span className="size-1.5 rounded-full bg-white" />
               Browser-encrypted letters, voice notes, videos &amp; deeds
             </li>
           </ul>
@@ -106,7 +105,7 @@ export default function LoginPage() {
 
         <div className="relative z-10 flex items-center justify-between text-xs text-white/80">
           <Link href="/" className="underline underline-offset-4 hover:text-white">
-            ← Back to home
+            Back to home
           </Link>
           <span>Testnet prototype · Test funds only</span>
         </div>

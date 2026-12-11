@@ -53,23 +53,23 @@ export function Message({ addresses, vaultId, envelope }: { addresses: Addresses
 
   return (
     <section className="card space-y-3">
-      <h3 className="text-lg font-bold">💌 Personal message</h3>
-      {verified && <Notice tone="ok">✅ Hash Verified Onchain</Notice>}
+      <h3 className="font-serif text-2xl font-light text-ink">Personal message</h3>
+      {verified && <Notice tone="ok">Hash verified onchain</Notice>}
       {!content && (
         <form onSubmit={open} className="flex flex-wrap gap-2">
           <input aria-label="Family passphrase" className="input" type="password" required placeholder="Family passphrase" value={passphrase} onChange={(e) => setPassphrase(e.target.value)} />
-          <button className="btn-primary" disabled={busy}>{busy ? "Verifying…" : "Open Personal Message"}</button>
+          <button className="btn-primary" disabled={busy}>{busy ? "Verifying…" : "Open personal message"}</button>
         </form>
       )}
       {error && <Notice>{error}</Notice>}
       {content && (
         <div className="space-y-4">
-          {content.letter && <p className="rounded-xl bg-amber-50 p-5 whitespace-pre-wrap text-slate-900">{content.letter}</p>}
+          {content.letter && <p className="border border-neutral-200 bg-neutral-50 p-5 whitespace-pre-wrap text-ink">{content.letter}</p>}
           {content.urls.audio && <audio controls src={content.urls.audio} className="w-full" />}
-          {content.urls.video && <video controls src={content.urls.video} className="w-full max-w-md rounded-lg" />}
+          {content.urls.video && <video controls src={content.urls.video} className="w-full max-w-md border border-neutral-200" />}
           {content.document && content.urls.document && (
             <a className="btn-ghost" href={content.urls.document} download={content.document.name}>
-              ⬇ Download {content.document.name}
+              Download {content.document.name}
             </a>
           )}
         </div>

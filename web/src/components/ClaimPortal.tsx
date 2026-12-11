@@ -90,17 +90,19 @@ export function ClaimPortal({ vaultId, index }: { vaultId: bigint; index: number
       </h1>
       <StateBanner vault={vault} now={now} />
 
-      <section className="card space-y-2">
-        <h3 className="font-bold">What&apos;s inside</h3>
-        <div>
-          💰 <span className="font-semibold text-emerald-700">{amount} ETH</span> ({envelope.shareBps / 100}% of the vault)
+      <section className="card space-y-2.5">
+        <h3 className="text-xs font-medium tracking-widest text-neutral-400 uppercase">Contents</h3>
+        <div className="text-sm">
+          <span className="font-semibold text-emerald-700">{amount} ETH</span> ({envelope.shareBps / 100}% of the vault)
         </div>
         {deeds.map((d) => (
-          <div key={String(d.tokenId)}>
-            🏷️ {d.title} <span className="text-xs text-neutral-500">#{String(d.tokenId)} · {d.referenceId}</span>
+          <div key={String(d.tokenId)} className="text-sm">
+            {d.title} <span className="text-xs text-neutral-500">#{String(d.tokenId)} · {d.referenceId}</span>
           </div>
         ))}
-        <div>{envelope.capsuleId ? "🔐 An encrypted personal message" : "No personal message"}</div>
+        <div className="text-sm text-neutral-700">
+          {envelope.capsuleId ? "Encrypted personal message (SHA-256 anchored onchain)" : "No personal message"}
+        </div>
         <div className="text-xs text-neutral-500">Only wallet {short(beneficiary)} can claim this.</div>
       </section>
 
@@ -119,8 +121,8 @@ export function ClaimPortal({ vaultId, index }: { vaultId: bigint; index: number
           ) : !isBeneficiary ? (
             <Notice>Connected as {short(account)}. Switch your wallet to {short(beneficiary)} to claim.</Notice>
           ) : (
-            <button className="btn-primary w-full py-4 text-lg" disabled={busy} onClick={claim}>
-              {busy ? "Claiming…" : "🔓 Claim Envelope Onchain"}
+            <button className="btn-primary w-full py-4 text-base" disabled={busy} onClick={claim}>
+              {busy ? "Claiming…" : "Claim envelope onchain"}
             </button>
           )}
           {error && <Notice>{error}</Notice>}

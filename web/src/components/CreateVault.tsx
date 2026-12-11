@@ -10,13 +10,13 @@ const DAY = 86400;
 const PRESETS = [
   // The demo vault starts with a roomy timer so envelopes can be sealed; "Arm" then switches to 20s + 15s.
   {
-    name: "⚡ Live Demo (20s Active + 15s Grace)",
+    name: "Live Demo (20s Active + 15s Grace)",
     interval: DAY,
     grace: DAY,
-    note: "Starts relaxed so you can seal envelopes. Press “Arm demo timer” when you're ready.",
+    note: "Starts relaxed while you seal envelopes. Arm the 20s + 15s demo timer from your Dashboard switch.",
   },
-  { name: "🧪 Quick Test (2m Active + 1m Grace)", interval: 120, grace: 60, note: "Owner actions reset the timer." },
-  { name: "🛡️ Real World (30 Days Active + 7 Days Grace)", interval: 30 * DAY, grace: 7 * DAY, note: "Check in monthly." },
+  { name: "Quick Test (2m Active + 1m Grace)", interval: 120, grace: 60, note: "Managed from your shared Dashboard switch." },
+  { name: "Standard (30 Days Active + 7 Days Grace)", interval: 30 * DAY, grace: 7 * DAY, note: "Monthly check-in with a 7-day email grace period." },
 ];
 
 export function CreateVault({ onCreated }: { onCreated: (id: bigint) => void }) {
@@ -74,7 +74,7 @@ export function CreateVault({ onCreated }: { onCreated: (id: bigint) => void }) 
       <fieldset className="space-y-2">
         <legend className="label">Check-in timer</legend>
         {PRESETS.map((p, i) => (
-          <label key={p.name} className={`block cursor-pointer rounded-lg border p-3 text-sm ${i === preset ? "border-hero bg-blue-50" : "border-neutral-300"}`}>
+          <label key={p.name} className={`block cursor-pointer border p-3 text-sm ${i === preset ? "border-hero bg-blue-50" : "border-neutral-300"}`}>
             <input type="radio" className="sr-only" name="preset" checked={i === preset} onChange={() => setPreset(i)} />
             <div className="font-semibold">{p.name}</div>
             <div className="text-xs text-neutral-600">{p.note}</div>

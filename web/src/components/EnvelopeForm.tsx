@@ -138,13 +138,13 @@ export function EnvelopeForm({ vaultId, remainingBps, deeds, onDone, onClose }: 
           </select>
         </div>
       </div>
-      <div className="space-y-3 rounded-xl border border-neutral-200 p-4">
+      <div className="space-y-3 border border-neutral-200 p-4">
         <div className="label">Personal final message (any combination)</div>
-        <textarea className="input min-h-28" aria-label="Written letter" placeholder="✍️ My dearest…" value={letter} onChange={(e) => setLetter(e.target.value)} />
+        <textarea className="input min-h-28" aria-label="Written letter" placeholder="Write your personal message here…" value={letter} onChange={(e) => setLetter(e.target.value)} />
         <Recorder kind="audio" onChange={setAudio} />
         <Recorder kind="video" onChange={setVideo} />
         <label className="block text-sm text-neutral-600">
-          📄 Document (PDF or image, 5 MB max)
+          Document attachment (PDF or image, 5 MB max)
           <input type="file" className="mt-1 block text-xs" accept="application/pdf,image/*" onChange={(e) => setDoc(e.target.files?.[0] ?? null)} />
         </label>
         {hasMessage && (
@@ -159,7 +159,7 @@ export function EnvelopeForm({ vaultId, remainingBps, deeds, onDone, onClose }: 
       </div>
       {error && <Notice>{error}</Notice>}
       <button className="btn-primary w-full" disabled={!!step}>
-        {step ?? "🔒 Seal envelope"}
+        {step ?? "Seal envelope"}
       </button>
     </form>
   );

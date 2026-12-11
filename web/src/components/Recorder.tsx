@@ -56,20 +56,20 @@ export function Recorder({ kind, onChange }: { kind: "audio" | "video"; onChange
       <div className="flex flex-wrap items-center gap-2">
         {recording ? (
           <button type="button" className="btn-danger" onClick={() => recorder.current?.stop()}>
-            ⏹ Stop recording
+            Stop recording
           </button>
         ) : (
           <button type="button" className="btn-ghost" onClick={start}>
-            {kind === "audio" ? "🎙️ Record voice note" : "🎥 Record short video"}
+            {kind === "audio" ? "Record voice note" : "Record short video"}
           </button>
         )}
-        {url && !recording && <span className="text-xs text-emerald-700">Recorded ✓</span>}
+        {url && !recording && <span className="text-xs font-medium text-emerald-700">Recorded</span>}
         <span className="text-xs text-neutral-500">max {LIMIT_SECONDS[kind]}s</span>
       </div>
       {kind === "video" && (
-        <video ref={preview} autoPlay muted playsInline className={recording ? "w-64 rounded-lg" : "hidden"} />
+        <video ref={preview} autoPlay muted playsInline className={recording ? "w-64 border border-neutral-200" : "hidden"} />
       )}
-      {url && (kind === "audio" ? <audio controls src={url} /> : <video controls src={url} className="w-64 rounded-lg" />)}
+      {url && (kind === "audio" ? <audio controls src={url} /> : <video controls src={url} className="w-64 border border-neutral-200" />)}
       {error && <p className="text-xs text-rose-700">{error}</p>}
     </div>
   );
