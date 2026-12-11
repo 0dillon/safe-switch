@@ -1,0 +1,19 @@
+{
+  "name": "safeswitch-contracts",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "export": "hardhat run scripts/export.js",
+    "deploy": "hardhat run scripts/deploy.js --network baseSepolia",
+    "node": "hardhat node",
+    "deploy:local": "hardhat run scripts/deploy.js --network localhost"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^6.1.2",
+    "@openzeppelin/contracts": "^5.6.1",
+    "dotenv": "^18.0.10",
+    "hardhat": "^2.30.0"
+  }
+}
