@@ -22,13 +22,14 @@ Browser (Next.js + viem + MetaMask)
  ├─ writes ──► SafeSwitch.sol on Base Sepolia: ETH, NFTs, shares, timers, SHA-256 of each capsule
  └─ writes ──► Next.js server: encrypted capsule + contact emails (local disk)
 
-Next.js server "keeper" (every 4s)
+Next.js server "keeper" (every 3s)
  └─ reads vault state from the chain ──► emails via Resend + in-app Live Email Outbox
 ```
 
 - **`contracts/contracts/SafeSwitch.sol`**: the vault. Holds ETH and ERC-721s, enforces the timers, pays each envelope. No owner or upgrade path.
 - **`contracts/contracts/DemoDeed.sol`**: a freely mintable ERC-721 used to demo land deeds and certificates. It proves nothing about real-world ownership.
-- **`web/`**: owner dashboard (`/`), beneficiary portal (`/claim/[vaultId]?env=N`), one-time deploy page (`/deploy`).
+- **`web/`**: the app. Intro page (`/`), sign in (`/login`), owner dashboard (`/app`), beneficiary portal (`/claim/[vaultId]?env=N`), one-time deploy page (`/deploy`).
+- **`landing/`**: standalone marketing page in plain HTML, CSS and JavaScript. Its buttons open the app's `/login`. See [`landing/README.md`](landing/README.md).
 
 ## What is trustless, and what is not
 
@@ -67,6 +68,12 @@ cd ../web && npm install && npm run dev
 ```
 
 Open http://localhost:3000.
+
+The marketing page runs on its own, from the repository root:
+
+```bash
+node landing/serve.js   # http://localhost:4173
+```
 
 ### Deploy the contracts (pick one)
 
@@ -108,7 +115,10 @@ Run `npm run node` in `contracts/`, set `NEXT_PUBLIC_CHAIN=local` in `web/.env.l
 | Web app | [Next.js](https://nextjs.org), React, TypeScript, [Tailwind CSS](https://tailwindcss.com) |
 | Chain access | [viem](https://viem.sh), MetaMask (EIP-1193), Base Sepolia public RPC, BaseScan |
 | Media and cryptography | Browser `MediaRecorder` and Web Crypto APIs |
+| Animation | WebGL (one small shader, no 3D library) and CSS |
+| Fonts | [Google Fonts](https://fonts.google.com): Newsreader, Geist |
+| Grass video and images | Hosted AI-generated media from `d8j0ntlcm91z4.cloudfront.net` and `images.higgs.ai` |
 | Email | [Resend](https://resend.com) REST API (optional) |
-| Templates | None |
+| Templates | No code template. The visual style follows a written design brief for a grass-hills landing page |
 
 Built with AI assistance (Claude Code).
