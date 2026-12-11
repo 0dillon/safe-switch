@@ -9,3 +9,11 @@ artifacts/
 .claude/
 *.tsbuildinfo
 next-env.d.ts
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+coverage/
+out/
+.vercel/
